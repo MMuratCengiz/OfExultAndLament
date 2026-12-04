@@ -1,27 +1,18 @@
-﻿using SDL;
+﻿using Engine.Core.SDL;
 
-namespace Graphics.Core;
+namespace Engine.Core;
 
-public static unsafe class Graphics
+public static class Graphics
 {
-    private static SDL_GPUDevice* _device;
+    private static Device _device;
 
     public static void Init()
     {
-        const SDL_GPUShaderFormat gpuFormat =
-            (SDL_GPUShaderFormat)(SDL3.SDL_GPU_SHADERFORMAT_SPIRV | SDL3.SDL_GPU_SHADERFORMAT_DXIL |
-                                  SDL3.SDL_GPU_SHADERFORMAT_MSL);
-        _device = SDL3.SDL_CreateGPUDevice(gpuFormat, false, (byte*)null);
-        if (_device == null)
-        {
-            throw new EngineException("Unable to create SDL3 Device", SDL3.SDL_GetError());
-        }
+        _device = new Device();
+    }
 
-        if (!SDL3.SDL_ClaimWindowForGPUDevice(_device, Window.SdlWindow))
-        {
-            throw new EngineException("Unable to use window for device", SDL3.SDL_GetError());
-        }
-
-        Disposer.Register(() => { SDL3.SDL_DestroyGPUDevice(_device); });
+    public static GpuCommandBuffer AcquireGpuCommandBuffer()
+    {
+        return _device.AcquireGpuCommandBuffer();
     }
 }

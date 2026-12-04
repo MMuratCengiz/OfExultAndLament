@@ -1,4 +1,4 @@
-namespace Graphics.Core;
+namespace Engine.Core;
 
 public class DisposeEvent(Action dispose) : IDisposable
 {

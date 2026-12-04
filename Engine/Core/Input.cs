@@ -1,6 +1,6 @@
 using SDL;
 
-namespace Graphics.Core;
+namespace Engine.Core;
 
 public static unsafe class Input
 {

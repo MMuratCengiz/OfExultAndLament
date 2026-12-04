@@ -1,6 +1,6 @@
 using SDL;
 
-namespace Graphics.Core;
+namespace Engine.Core;
 
 public static unsafe class Window
 {
@@ -9,20 +9,14 @@ public static unsafe class Window
     public static void Init()
     {
         var flags = SDL_WindowFlags.SDL_WINDOW_HIGH_PIXEL_DENSITY;
-        if (OperatingSystem.IsLinux() || OperatingSystem.IsAndroid())
-        {
-            flags |= SDL_WindowFlags.SDL_WINDOW_VULKAN;
-        }
+        if (OperatingSystem.IsLinux() || OperatingSystem.IsAndroid()) flags |= SDL_WindowFlags.SDL_WINDOW_VULKAN;
 
         SdlWindow = SDL3.SDL_CreateWindow(Config.Title, Config.Width, Config.Height, flags);
-        if (SdlWindow == null)
-        {
-            throw new EngineException("Unable to create SDL3 Window", SDL3.SDL_GetError());
-        }
+        if (SdlWindow == null) throw new EngineException("Unable to create SDL3 Window", SDL3.SDL_GetError());
 
-        Disposer.Register(() => { SDL3.SDL_DestroyWindow(SdlWindow);});
+        Disposer.Register(() => { SDL3.SDL_DestroyWindow(SdlWindow); });
     }
-    
+
     public static void UpdateTitle(string title)
     {
         SDL3.SDL_SetWindowTitle(SdlWindow, title);

@@ -1,11 +1,11 @@
-namespace Graphics.Core;
+namespace Engine.Core;
 
 // Resources are cleaned up in inverse order
 public static class Disposer
 {
     private static readonly Lock Lock = new();
     private static readonly List<IDisposable> Disposables = [];
-    
+
     public static void Register(Action dispose)
     {
         Register(new DisposeEvent(dispose));
@@ -25,11 +25,8 @@ public static class Disposer
         {
             // Cleanup starting from resources created last(ie, inverse creation order)
             Disposables.Reverse();
-            
-            foreach (var disposable in Disposables)
-            {
-                disposable.Dispose();
-            }
+
+            foreach (var disposable in Disposables) disposable.Dispose();
 
             Disposables.Clear();
         }

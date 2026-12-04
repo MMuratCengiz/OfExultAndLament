@@ -1,28 +1,30 @@
-using Graphics.Game;
+using Engine.Core;
+using Engine.Game;
 using SDL;
 
 namespace OfExultAndLament;
 
 public class MyGame : IGame
 {
-
     public void Initialize()
     {
-        throw new NotImplementedException();
     }
 
     public void Update(float deltaTime)
     {
-        throw new NotImplementedException();
+        var commandBuffer = Graphics.AcquireGpuCommandBuffer();
+
+        var colorTargetInfo = new SDL_GPUColorTargetInfo();
+        colorTargetInfo.clear_color = new SDL_FColor {  .a = 1.0f,  .b = 1.0f,  .g = 0.0f,  .r = 0.0f };
+        commandBuffer.BeginRendering()        
+        commandBuffer.Submit();
     }
 
     public void HandleEvent(SDL_Event ev)
     {
-        
     }
 
     public void Dispose()
     {
-        
     }
 }
