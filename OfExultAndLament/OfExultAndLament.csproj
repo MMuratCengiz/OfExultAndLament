@@ -35,4 +35,8 @@
             <Visible>false</Visible>
         </None>
     </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Friflo.Engine.ECS" Version="3.6.0" />
+    </ItemGroup>
 </Project>

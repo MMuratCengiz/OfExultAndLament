@@ -1,12 +1,16 @@
 using Engine;
 using Engine.Graphics;
+using Engine.Scene;
+using Friflo.Engine.ECS;
 using MoonWorks;
 using MoonWorks.Graphics;
+using OfExultAndLament.Scenes;
 
 namespace OfExultAndLament;
 
 public class MyGame : Game
 {
+    private Scene? _currentScene = null;
     private readonly GraphicsContext _graphicsContext;
     private readonly ForwardRenderer _renderer;
 
@@ -22,6 +26,11 @@ public class MyGame : Game
         _renderer = new ForwardRenderer(_graphicsContext);
     }
 
+    private void Load()
+    {
+        _currentScene = new EntryScene();
+    }
+
     protected override void Step()
     {
     }
@@ -32,6 +41,9 @@ public class MyGame : Game
 
     protected override void Draw(double alpha)
     {
-        _renderer.Draw(alpha);
+        if (_currentScene != null)
+        {
+            _renderer.Draw(_currentScene.Store, alpha);
+        }
     }
 }

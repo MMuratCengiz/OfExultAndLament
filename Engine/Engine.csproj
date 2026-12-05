@@ -22,4 +22,8 @@
       <ClCompile Include="Assets\Shaders\Forward\Forward.vert.hlsl" />
       <ClCompile Include="Assets\Shaders\Forward\SolidColor.frag.hlsl" />
     </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Friflo.Engine.ECS" Version="3.6.0" />
+    </ItemGroup>
 </Project>
