@@ -2,5 +2,10 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/MoonWorks" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/MoonWorks/lib/FAudio" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/MoonWorks/lib/SDL3-CS" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/MoonWorks/lib/WellspringCS" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/MoonWorks/lib/dav1dfile" vcs="Git" />
   </component>
 </project>
