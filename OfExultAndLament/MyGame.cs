@@ -1,30 +1,41 @@
-using Engine.Core;
-using Engine.Game;
-using SDL;
+using MoonWorks;
+using MoonWorks.Graphics;
 
 namespace OfExultAndLament;
 
-public class MyGame : IGame
+public class MyGame(
+    AppInfo appInfo,
+    WindowCreateInfo windowCreateInfo,
+    FramePacingSettings framePacingSettings,
+    bool debugMode = false)
+    : Game(appInfo, windowCreateInfo,
+        framePacingSettings, ShaderFormat.DXIL | ShaderFormat.SPIRV | ShaderFormat.MSL, debugMode)
 {
-    public void Initialize()
+    protected override void Step()
     {
     }
 
-    public void Update(float deltaTime)
-    {
-        var commandBuffer = Graphics.AcquireGpuCommandBuffer();
-
-        var colorTargetInfo = new SDL_GPUColorTargetInfo();
-        colorTargetInfo.clear_color = new SDL_FColor {  .a = 1.0f,  .b = 1.0f,  .g = 0.0f,  .r = 0.0f };
-        commandBuffer.BeginRendering()        
-        commandBuffer.Submit();
-    }
-
-    public void HandleEvent(SDL_Event ev)
+    protected override void Update(TimeSpan delta)
     {
     }
 
-    public void Dispose()
+    protected override void Draw(double alpha)
     {
+        var commandBuffer = GraphicsDevice.AcquireCommandBuffer();
+
+        var texture = commandBuffer.AcquireSwapchainTexture(MainWindow);
+
+        var colorTargetInfo = new ColorTargetInfo
+        {
+            Texture = texture,
+            ClearColor = new FColor { A = 1.0f, B = 1.0f, G = 0.5f, R = 0.5f },
+            LoadOp = LoadOp.Clear,
+            StoreOp = StoreOp.Store
+        };
+        
+        var pass = commandBuffer.BeginRenderPass(colorTargetInfo);
+        commandBuffer.EndRenderPass(pass);
+        
+        GraphicsDevice.Submit(commandBuffer);
     }
 }

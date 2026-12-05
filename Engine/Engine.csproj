@@ -15,4 +15,9 @@
         <PackageReference Include="ppy.SDL3_ttf-CS" Version="2026.1002.1"/>
     </ItemGroup>
 
+    <ItemGroup>
+        <Folder Include="Core\"/>
+        <Folder Include="Game\"/>
+    </ItemGroup>
+
 </Project>
