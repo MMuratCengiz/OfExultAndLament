@@ -1,7 +1,6 @@
-using MoonWorks;
 using MoonWorks.Graphics;
 
-namespace Engine;
+namespace Engine.Graphics;
 
 public class ForwardRenderer
 {

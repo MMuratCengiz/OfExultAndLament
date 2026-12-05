@@ -1,10 +1,7 @@
-using System.Text;
-using System.Text.Unicode;
 using Engine.Template;
 using MoonWorks.Graphics;
-using MoonWorks.Storage;
 
-namespace Engine;
+namespace Engine.Graphics;
 
 public class ScenePipeline
 {

@@ -2,7 +2,7 @@ using MoonWorks;
 using MoonWorks.Graphics;
 using MoonWorks.Storage;
 
-namespace Engine;
+namespace Engine.Graphics;
 
 public class GraphicsContext(GraphicsDevice device, Window window, TitleStorage storage)
 {
