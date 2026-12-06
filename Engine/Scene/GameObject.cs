@@ -1,16 +1,28 @@
 namespace Engine.Scene;
 
-public class GameObject(ComponentTable table)
+public abstract class GameObject
 {
-    private readonly Component[] _components = new Component[32];
+    public int Id { get; private set; }
+    
+    private ComponentTable? _componentTable;
 
-    public void Add<T>(T component) where T : Component
+    internal GameObject() // Game object creation needs to be owned by the Scene
     {
-        _components[component.Id] = component;
     }
 
-    public T? Get<T>() where T : Component
+    internal void Initialize(int id, ComponentTable? table)
     {
-        return _components[Component.GetId<T>()] as T;
+        Id = id;
+        _componentTable = table;
+    }
+
+    public void Add<T>(T component) where T : struct
+    {
+        _componentTable!.AddComponent(Id, component);
+    }
+
+    public T? Get<T>() where T : struct
+    {
+        return _componentTable!.GetComponent<T>(Id);
     }
 }

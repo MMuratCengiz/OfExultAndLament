@@ -36,11 +36,16 @@ public class ComponentTable
         return [];
     }
 
-    public int GetId<T>() where T : Component
+    public int GetId<T>() where T : struct
     {
         return _typeIds[typeof(T)];
     }
 
+    public void AddComponent<T>(int entityId, T component) where T : struct
+    {
+        FindArray<T>()?.AddComponent(entityId, component);
+    }
+    
     public T? GetComponent<T>(int entityId) where T : struct
     {
         return FindArray<T>()?.GetArray()[entityId];
