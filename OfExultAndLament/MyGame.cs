@@ -1,7 +1,7 @@
 using Engine;
 using Engine.Graphics;
+using Engine.Graphics.Resource;
 using Engine.Scene;
-using Friflo.Engine.ECS;
 using MoonWorks;
 using MoonWorks.Graphics;
 using OfExultAndLament.Scenes;
@@ -23,12 +23,14 @@ public class MyGame : Game
             framePacingSettings, ShaderFormat.DXIL | ShaderFormat.SPIRV | ShaderFormat.MSL, debugMode)
     {
         _graphicsContext = new GraphicsContext(GraphicsDevice, MainWindow, RootTitleStorage);
+        Load();
         _renderer = new ForwardRenderer(_graphicsContext);
     }
 
     private void Load()
     {
         _currentScene = new EntryScene();
+        new ModelLoader(new GpuResourceStore(_graphicsContext)).Load("Assets/Models/Fox.glb");
     }
 
     protected override void Step()
@@ -43,7 +45,7 @@ public class MyGame : Game
     {
         if (_currentScene != null)
         {
-            _renderer.Draw(_currentScene.Store, alpha);
+            _renderer.Draw(alpha);
         }
     }
 }

@@ -38,17 +38,17 @@ public class GpuResourceStore : IDisposable
         return _meshes[meshId];
     }
 
-    public Mesh UploadMesh(ReadOnlySpan<byte> data, MeshFormat format = MeshFormat.Static3D)
+    public Mesh UploadMesh(ReadOnlySpan<byte> vertices, MeshFormat format = MeshFormat.Static3D)
     {
-        var mesh = InitMesh(data.Length, format);
+        var mesh = InitMesh(vertices.Length, format);
 
-        EnsureChunk(data.Length);
-        _resourceUploader.SetBufferData(_currentChunk.Buffer, (uint)_currentChunk.Offset, data, false);
+        EnsureChunk(vertices.Length);
+        _resourceUploader.SetBufferData(_currentChunk.Buffer, (uint)_currentChunk.Offset, vertices, false);
         _meshes.Add(mesh);
-        UpdateChunk(data.Length);
+        UpdateChunk(vertices.Length);
         return mesh;
     }
-
+    
     public void Upload()
     {
         _resourceUploader.Upload();

@@ -1,4 +1,3 @@
-using Friflo.Engine.ECS;
 using MoonWorks.Graphics;
 
 namespace Engine.Graphics;
@@ -16,7 +15,7 @@ public class ForwardRenderer
         ShaderCross.Initialize();
     }
 
-    public void Draw(EntityStore currentSceneStore, double alpha)
+    public void Draw(double alpha)
     {
         var commandBuffer = _context.Device.AcquireCommandBuffer();
 
